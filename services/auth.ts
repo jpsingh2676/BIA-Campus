@@ -1,20 +1,17 @@
 import { apiService } from './api';
 import { secureStorage } from './storage';
 import { API_ENDPOINTS, STORAGE_KEYS } from '@/constants/api';
-import { User, LoginCredentials, AuthTokens, ApiResponse } from '@/types';
+import { User, LoginCredentials, ApiResponse } from '@/types';
 
 export const authService = {
-  async login(credentials: LoginCredentials): Promise<ApiResponse<{ user: User; tokens: AuthTokens }>> {
-    const response = await apiService.post<{ user: User; tokens: AuthTokens }>(
+  async login(credentials: LoginCredentials): Promise<ApiResponse<{ user: User; token: string }>> {
+    const response = await apiService.post<{ user: User; token: string }>(
       API_ENDPOINTS.AUTH.LOGIN,
       credentials
     );
 
     if (response.success && response.data) {
-      await secureStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN, response.data.tokens.accessToken);
-      if (response.data.tokens.refreshToken) {
-        await secureStorage.setItem(STORAGE_KEYS.REFRESH_TOKEN, response.data.tokens.refreshToken);
-      }
+      await secureStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN, response.data.token);
       await secureStorage.setItem(STORAGE_KEYS.USER_DATA, JSON.stringify(response.data.user));
     }
 
