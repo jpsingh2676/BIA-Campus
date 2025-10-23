@@ -7,9 +7,9 @@ import {
   Platform,
   ScrollView,
   Alert,
+  Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { GraduationCap } from 'lucide-react-native';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/Button';
 import { Input } from '@/components/Input';
@@ -63,7 +63,11 @@ export default function LoginScreen() {
         >
           <View style={styles.header}>
             <View style={styles.iconContainer}>
-              <GraduationCap size={48} color={Colors.primary} strokeWidth={2} />
+              <Image
+                source={{ uri: 'https://biakw.com/app/images/bia-logo.png' }}
+                style={styles.logo}
+                resizeMode="contain"
+              />
             </View>
             <Text style={styles.title}>Welcome to BIA Campus</Text>
             <Text style={styles.subtitle}>Sign in to access your student portal</Text>
@@ -138,13 +142,22 @@ const styles = StyleSheet.create({
     marginBottom: 48,
   },
   iconContainer: {
-    width: 96,
-    height: 96,
-    borderRadius: 48,
-    backgroundColor: Colors.primaryLight + '20',
+    width: 120,
+    height: 120,
+    borderRadius: 60,
+    backgroundColor: '#ffffff',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 24,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 4,
+  },
+  logo: {
+    width: 100,
+    height: 100,
   },
   title: {
     fontSize: 32,
