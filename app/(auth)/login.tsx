@@ -72,7 +72,7 @@ export default function LoginScreen() {
           <View style={styles.form}>
             <Input
               label="Email"
-              placeholder="student@biacampus.com"
+              placeholder="student@biakw.com"
               value={email}
               onChangeText={(text) => {
                 setEmail(text);
