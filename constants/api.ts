@@ -1,4 +1,4 @@
-export const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'https://api.biaedu.com';
+export const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'https://api.biacampus.com';
 
 export const API_ENDPOINTS = {
   AUTH: {

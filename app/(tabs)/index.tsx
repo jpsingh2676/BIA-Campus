@@ -125,7 +125,7 @@ export default function DashboardScreen() {
         </Card>
 
         <Card style={styles.infoCard}>
-          <Text style={styles.infoTitle}>Welcome to BIAEDU</Text>
+          <Text style={styles.infoTitle}>Welcome to BIA Campus</Text>
           <Text style={styles.infoText}>
             Stay organized with your courses, track your assignments, and monitor your attendance
             all in one place. Navigate through the tabs to access different sections.

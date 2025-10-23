@@ -65,14 +65,14 @@ export default function LoginScreen() {
             <View style={styles.iconContainer}>
               <GraduationCap size={48} color={Colors.primary} strokeWidth={2} />
             </View>
-            <Text style={styles.title}>Welcome to BIAEDU</Text>
+            <Text style={styles.title}>Welcome to BIA Campus</Text>
             <Text style={styles.subtitle}>Sign in to access your student portal</Text>
           </View>
 
           <View style={styles.form}>
             <Input
               label="Email"
-              placeholder="student@biaedu.com"
+              placeholder="student@biacampus.com"
               value={email}
               onChangeText={(text) => {
                 setEmail(text);
